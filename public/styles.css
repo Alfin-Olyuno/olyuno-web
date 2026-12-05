@@ -190,3 +190,7 @@ details p{color:var(--muted);padding:0 0 18px;max-width:36em}
 .notes ul{margin:0 0 12px;padding-left:1.2em;display:grid;gap:6px}
 .notes code{padding:1px 6px;border-radius:6px;background:var(--wash);font-size:.92em;overflow-wrap:anywhere;word-break:break-all}
 .empty{color:var(--muted)}
+.legal{max-width:none;margin-top:clamp(28px,4vw,44px)}
+.legal h2{font-size:1.35rem;font-weight:700;color:var(--ink);margin:36px 0 10px}
+.legal h2:first-child{margin-top:0}
+.legal strong{color:var(--ink)}
