@@ -32,3 +32,9 @@ Tombol unduh, versi, dan ukuran file di situs ikut berubah sendiri, tanpa deploy
 ## Ganti repo
 
 Ubah `REPO` di `functions/_lib/github.js` dan tautan GitHub di `public/*.html`.
+
+## Tangkapan layar di beranda
+
+Gambar ada di `public/assets/shots/` (jpg, lebar 540 px). Untuk mengganti satu gambar, timpa filenya dengan nama yang sama.
+Karena `/assets/*` di-cache setahun (`_headers`), pakai nama file baru kalau isinya berubah, lalu ubah `src` di `public/index.html`.
+Halaman tidak memakai script atau style inline (CSP di `_headers` melarangnya): CSS di `styles.css`, JS di `main.js`.
