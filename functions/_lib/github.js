@@ -46,6 +46,7 @@ export function json(data, status = 200, maxAge = 300) {
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": `public, max-age=${maxAge}`,
+      "X-Robots-Tag": "noindex",
     },
   });
 }
