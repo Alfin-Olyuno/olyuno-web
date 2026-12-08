@@ -1,5 +1,9 @@
 # CHANGELOG Olyuno
 
+## Situs web olyuno.my.id: Privacy Policy, poin MusicBrainz dan Wikipedia dihapus (2026-12-08, r6)
+- Hapus: satu poin "MusicBrainz dan Wikipedia" di bagian "Data yang keluar dari perangkatmu" (`public/privacy-policy.html`). Hanya itu yang berubah; tanggal "Terakhir diperbarui" dan `sitemap.xml` tetap 8 Desember 2026.
+- Peringatan: kode aplikasi r122 (`ai/AiTools.kt`) masih memanggil MusicBrainz dan Wikipedia untuk Olyuno AI, jadi kebijakan ini kini tidak menyebutnya. Hapus fiturnya dari aplikasi, atau kembalikan poinnya.
+
 ## Situs web olyuno.my.id: Privacy Policy ditulis ulang sesuai Olyuno V1.2.0 r118 (2026-12-08)
 - Ubah: `public/privacy-policy.html` disusun ulang dari kode aplikasi (AndroidManifest, build.gradle.kts, semua host jaringan, `data/*`, `ai/*`, `recognize/*`, `player/*`), file `supabase/*.sql`, serta tabel dan Edge Function `ai-proxy` yang aktif di Supabase. Tanggal jadi 8 Desember 2026; `sitemap.xml` lastmod ikut.
 - Tambah: bagian Akun Olyuno (masuk dengan Google: data akun di Supabase Auth, isi `user_backups`, yang tidak ikut sinkron, RLS, akses pengelola, simpanan akun lama di perangkat, keluar tidak menghapus data server).
