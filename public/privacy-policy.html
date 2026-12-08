@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Kebijakan Privasi – Olyuno</title>
-  <meta name="description" content="Kebijakan Privasi Olyuno: apa yang tersimpan di perangkatmu, apa yang dikirim ke layanan luar, dan izin yang dipakai aplikasi.">
+  <meta name="description" content="Kebijakan Privasi Olyuno: apa yang tersimpan di perangkatmu, apa yang disimpan di server Olyuno, apa yang dikirim ke layanan luar, dan izin yang dipakai aplikasi.">
   <meta name="theme-color" content="#f5f7fb">
   <link rel="canonical" href="https://olyuno.my.id/privacy-policy">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -14,7 +14,7 @@
   <meta property="og:site_name" content="Olyuno">
   <meta property="og:locale" content="id_ID">
   <meta property="og:title" content="Kebijakan Privasi – Olyuno">
-  <meta property="og:description" content="Apa yang tersimpan di perangkatmu dan apa yang dikirim ke layanan luar.">
+  <meta property="og:description" content="Apa yang tersimpan di perangkatmu, di server Olyuno, dan apa yang dikirim ke layanan luar.">
   <meta property="og:url" content="https://olyuno.my.id/privacy-policy">
   <meta property="og:image" content="https://olyuno.my.id/assets/og.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -40,54 +40,76 @@
 
   <main class="page">
     <h1 class="page-title">Kebijakan Privasi</h1>
-    <p class="page-lede">Terakhir diperbarui 5 Desember 2026. Berlaku untuk aplikasi Android Olyuno dan situs olyuno.my.id.</p>
+    <p class="page-lede">Terakhir diperbarui 8 Desember 2026. Berlaku untuk aplikasi Android Olyuno dan situs olyuno.my.id.</p>
 
     <div class="notes legal">
-      <p>Olyuno tidak punya iklan, tidak punya akun sendiri, dan tidak memakai SDK analitik atau pelaporan error. Satu-satunya SDK pihak ketiga di aplikasi adalah Firebase Cloud Messaging untuk notifikasi pengumuman. Data tidak dijual. Halaman ini menjelaskan apa yang tetap di perangkatmu, dan apa yang dikirim keluar saat kamu memakai fitur tertentu.</p>
+      <p>Olyuno tidak punya iklan dan tidak memakai SDK analitik atau pelaporan error dari pihak ketiga. Akun Olyuno bersifat opsional. SDK Google yang dipakai aplikasi adalah Firebase Cloud Messaging (notifikasi pengumuman), Credential Manager dan Google ID (masuk dengan Google), serta ML Kit Subject Segmentation (cadangan pemotong latar foto poster). Data tidak dijual. Halaman ini menjelaskan apa yang tetap di perangkatmu, apa yang disimpan di server Olyuno, dan apa yang dikirim ke layanan luar saat kamu memakai fitur tertentu.</p>
 
       <h2>Pembuat Olyuno</h2>
       <p>Olyuno dibuat dan dikelola oleh PINZZ sebagai proyek independen. Olyuno tidak berafiliasi dengan YouTube atau Google. Kode aplikasinya ada di <a href="https://github.com/Alfin-Olyuno/olyuno" target="_blank" rel="noopener">github.com/Alfin-Olyuno/olyuno</a>.</p>
 
       <h2>Yang tersimpan di perangkatmu</h2>
-      <p>Playlist, lagu yang disukai, riwayat putar dan pencarian, statistik, artis yang diikuti, pengaturan tampilan, ekualiser, timer tidur, Dynamic Island, offset lirik, serta cache lirik dan terjemahan disimpan di perangkatmu. Olyuno tidak mengunggah pustaka lagumu ke server milik kami. Pencadangan otomatis Android dimatikan untuk aplikasi ini. Menghapus data aplikasi atau mencopotnya menghapus semua itu.</p>
+      <p>Playlist, lagu yang disukai, riwayat putar dan pencarian, statistik, streak, lencana, artis yang diikuti, lagu yang diunduh beserta sampulnya, cache audio, poster yang kamu simpan di halaman Poster, riwayat obrolan Olyuno AI, pengaturan tampilan, ekualiser, timer tidur, Dynamic Island, offset lirik, serta cache lirik dan terjemahan disimpan di perangkatmu. Riwayat obrolan Olyuno AI bisa dimatikan lewat pengaturan Olyuno AI (&ldquo;Simpan riwayat chat&rdquo;). Pencadangan otomatis Android dimatikan untuk aplikasi ini. Menghapus data aplikasi atau mencopotnya menghapus semua itu.</p>
+      <p>Kalau kamu membuat cadangan manual, file JSON-nya ditulis ke lokasi yang kamu pilih dan tidak dikirim ke mana pun oleh Olyuno. Kalau kamu masuk dengan akun Olyuno, sebagian data di atas juga disimpan di server, seperti dijelaskan di bagian berikutnya.</p>
+
+      <h2>Akun Olyuno (masuk dengan Google)</h2>
+      <p>Masuk dengan Google bersifat opsional, dipakai supaya datamu ikut berpindah antar perangkat. Kamu memilih akun lewat pemilih akun Google bawaan Android, jadi Olyuno tidak melihat kata sandimu. Aplikasi meneruskan token identitas dari Google ke Supabase Auth, layanan login yang dipakai server Olyuno. Server menyimpan ID akun, alamat email, nama, dan foto profil dari akun Google itu. Token sesi disimpan di perangkat dan dienkripsi dengan kunci di Android Keystore.</p>
+      <p>Selama kamu masuk, data berikut disinkronkan otomatis ke satu baris di basis data Olyuno: daftar lagu yang pernah kamu putar atau sukai (judul, artis, durasi, sampul, status suka, jumlah putar, waktu putar), riwayat putar beserta asal pemutarannya (misalnya nama playlist atau album), riwayat pencarian, playlist beserta isinya, playlist yang kamu hapus, streak, artis yang diikuti, dan offset lirik. Yang tidak ikut disinkronkan: riwayat obrolan Olyuno AI, pengaturan, lagu unduhan, poster, lencana, serta nama dan foto profil yang kamu ganti di Olyuno.</p>
+      <p>Baris itu dilindungi aturan akses per baris, jadi tiap akun hanya bisa membaca dan mengubah barisnya sendiri. Isinya tidak dienkripsi tersendiri, sehingga pengelola basis data Olyuno secara teknis bisa mengaksesnya lewat dashboard Supabase. Kalau kamu pindah ke akun Google lain di perangkat yang sama, salinan data akun sebelumnya disimpan di penyimpanan perangkat supaya kembali saat kamu masuk lagi ke akun itu.</p>
+      <p>Saat kamu keluar, sesi dicabut di server dan sesi serta profil dihapus dari perangkat. Data akun di server tidak ikut terhapus. Cara menghapusnya ada di bagian &ldquo;Menghapus datamu&rdquo;.</p>
 
       <h2>Izin yang diminta</h2>
       <ul>
-        <li><strong>Audio dan media</strong>: membaca file musik di perangkat.</li>
-        <li><strong>Mikrofon</strong>: hanya untuk Cari lewat suara. Olyuno tidak merekam atau menyimpan suaramu sendiri.</li>
-        <li><strong>Notifikasi</strong>: kontrol pemutaran, pengumuman, dan kabar rilis baru.</li>
+        <li><strong>Audio dan media</strong>: membaca file musik di perangkat (di Android 12 ke bawah lewat izin baca penyimpanan).</li>
+        <li><strong>Mikrofon</strong>: untuk dikte suara di kolom Cari dan Tanya Olyuno, dan untuk Kenali musik. Olyuno tidak menyimpan rekaman suaramu.</li>
+        <li><strong>Notifikasi</strong>: kontrol pemutaran, progres unduhan, pengumuman, rilis baru, dan pengingat streak.</li>
         <li><strong>Tampil di atas aplikasi lain</strong>: untuk Dynamic Island.</li>
-        <li><strong>Alarm tepat waktu, layanan latar depan, dan menyala saat perangkat dinyalakan</strong>: untuk timer tidur dan pemutaran di latar belakang.</li>
-        <li><strong>Internet</strong>: untuk semua layanan di bagian berikut.</li>
+        <li><strong>Alarm tepat waktu, layanan latar depan, dan menyala saat perangkat dinyalakan</strong>: untuk timer tidur, pengingat streak, serta pemutaran dan unduhan di latar belakang.</li>
+        <li><strong>Internet dan status jaringan</strong>: untuk semua layanan di bagian berikut, dan untuk membedakan Wi-Fi dari data seluler (kualitas audio dan unduhan otomatis).</li>
+        <li><strong>Izin teknis pemutar</strong>: menjaga pemutaran tetap berjalan dan mengatur audio, misalnya untuk ekualiser.</li>
       </ul>
+      <p>Olyuno tidak meminta izin lokasi, kontak, atau kamera. Foto untuk poster dan foto profil dipilih lewat pemilih file Android, jadi Olyuno hanya menerima foto yang kamu pilih.</p>
 
       <h2>Data yang keluar dari perangkatmu</h2>
-      <p>Setiap layanan di bawah hanya dihubungi ketika fiturnya dipakai, dan masing-masing punya kebijakan privasi sendiri.</p>
+      <p>Setiap layanan di bawah hanya dihubungi ketika fiturnya dipakai, dan masing-masing punya kebijakan privasi sendiri. Semua layanan itu menerima alamat IP-mu, seperti layanan web lain.</p>
       <ul>
-        <li><strong>YouTube Music</strong>: dipakai untuk pencarian, streaming, dan video. YouTube menerima kata kunci pencarian dan alamat IP-mu.</li>
-        <li><strong>Lirik</strong>: judul, nama artis, dan durasi lagu dikirim ke LRCLIB dan beberapa layanan lirik lain (Better Lyrics dan server LyricsPlus) untuk mencari lirik.</li>
-        <li><strong>Terjemahan lirik</strong>: teks lirik dikirim ke endpoint Google Translate, lalu hasilnya disimpan di cache perangkat supaya lagu yang sama tidak diterjemahkan dua kali.</li>
-        <li><strong>Cari lewat suara</strong>: pengenalan suara dijalankan oleh layanan pengenal suara bawaan perangkatmu. Siapa yang memprosesnya dan bagaimana, tergantung penyedia layanan itu, bukan Olyuno.</li>
-        <li><strong>MusicBrainz</strong>: Olyuno AI mengirim judul dan artis ke MusicBrainz untuk mencari kredit lagu.</li>
-        <li><strong>GitHub</strong>: aplikasi menanyakan rilis terbaru ke GitHub untuk memberi tahu soal pembaruan. Tombol Unduh di situs juga mengambil APK dari rilis GitHub.</li>
+        <li><strong>YouTube Music</strong>: dipakai untuk pencarian, streaming audio dan video, sampul, halaman artis, album, dan playlist, serta tangga lagu dan rekomendasi di Beranda. YouTube menerima kata kunci pencarian, lagu yang kamu buka, bahasa, dan kode negara. Kode negara diambil dari kartu SIM, kalau tidak ada dari pengaturan wilayah sistem, lalu dari jaringan seluler. Tautan YouTube yang kamu ketuk atau bagikan dari aplikasi lain ke Olyuno diproses dengan cara yang sama. Kalau notifikasi rilis baru menyala, sekitar tiap jam Olyuno mencari rilis terbaru dari tiap artis yang kamu ikuti (maksimal 30 artis), dengan nama artis sebagai kata kunci.</li>
+        <li><strong>Lirik</strong>: judul, nama artis, dan durasi lagu dikirim ke LRCLIB, Better Lyrics, BiniLyrics, dan beberapa server LyricsPlus untuk mencari lirik. Saat kamu mencari lagu dari potongan lirik (lewat &ldquo;Coba lewat lirik&rdquo; di Kenali musik atau lewat Olyuno AI), teks yang kamu ketik atau diktekan dicari di YouTube Music, lalu lagu-lagu kandidatnya dicek ke layanan lirik di atas.</li>
+        <li><strong>Terjemahan lirik</strong>: teks lirik dikirim ke endpoint Google Translate, atau ke Gemini lewat server Olyuno kalau kamu memilih mesin Gemini. Kalau salah satunya gagal, yang lain dipakai sebagai cadangan. Hasilnya disimpan di cache perangkat supaya lagu yang sama tidak diterjemahkan dua kali.</li>
+        <li><strong>Romanisasi lirik</strong> (cara baca huruf Latin untuk lirik Jepang, Korea, Arab, dan Mandarin): baris liriknya dikirim ke Gemini lewat server Olyuno. Hasilnya disimpan di cache perangkat.</li>
+        <li><strong>Dikte suara</strong>: dijalankan oleh layanan pengenal suara bawaan perangkatmu. Siapa yang memprosesnya dan bagaimana, tergantung penyedia layanan itu, bukan Olyuno.</li>
+        <li><strong>Kenali musik</strong>: mikrofon merekam paling lama 12 detik, hanya saat kamu mengetuk tombolnya. Rekaman hanya ada di memori dan tidak disimpan. Pada detik ke-4, ke-8, dan ke-12, selama lagunya belum ketemu, aplikasi membuat sidik jari audio dari rekaman itu dan mengirimnya ke layanan Shazam (Apple). Yang dikirim sidik jarinya, bukan rekaman suaranya, dan tanpa akun. Lokasi dan zona waktu yang ikut dikirim diisi angka tetap, bukan milikmu. Judul dan artis hasilnya lalu dicari di YouTube Music, dan sampul hasilnya dimuat dari alamat gambar yang diberikan layanan itu.</li>
+        <li><strong>Impor playlist</strong>: link atau daftar yang kamu tempel hanya diproses saat kamu menekan Impor. Link Spotify dibuka lewat open.spotify.com dan link Deezer lewat api.deezer.com, jadi layanan itu menerima id playlist dan alamat IP-mu. Link YouTube Music dibuka lewat YouTube Music. Judul dan artis tiap lagu lalu dikirim ke YouTube Music untuk dicocokkan lewat pencarian. Daftar yang kamu tempel atau file yang kamu pilih tidak dikirim ke server Olyuno. Hasilnya disimpan sebagai playlist di perangkatmu.</li>
+        <li><strong>MusicBrainz dan Wikipedia</strong>: Olyuno AI mengirim judul, artis, atau nama album ke MusicBrainz untuk mencari kredit dan data lagu, dan kata kunci tentang artis atau musik ke Wikipedia (id.wikipedia.org atau en.wikipedia.org) untuk pengetahuan musik umum.</li>
+        <li><strong>Pemotong latar foto poster</strong>: berjalan di perangkat dengan model yang ikut di aplikasi. Kalau model itu tidak bisa dipakai, Olyuno memakai ML Kit Subject Segmentation dari Google, yang modelnya diunduh lewat Google Play Services. Fotonya sendiri tidak dikirim ke mana pun.</li>
+        <li><strong>GitHub</strong>: aplikasi menanyakan rilis terbaru ke GitHub untuk memberi tahu soal pembaruan.</li>
       </ul>
 
+      <h2>Foto, poster, dan video bagikan</h2>
+      <p>Foto yang kamu pilih untuk poster atau foto profil diproses dan disimpan di perangkat, dan tidak dikirim ke server Olyuno. Poster yang kamu simpan atau bagikan juga disalin ke halaman Poster di dalam aplikasi. Poster dan video bagikan dibuat di perangkat. Saat kamu menyimpannya, filenya masuk ke folder Pictures/Olyuno atau Movies/Olyuno di galeri. Saat kamu membagikannya lewat menu Bagikan Android, file itu dikirim ke aplikasi yang kamu pilih, dan sejak itu tunduk pada aplikasi tersebut. Sampul lagu yang dipakai di poster dan video diambil dari server gambar YouTube seperti sampul lainnya.</p>
+
       <h2>Olyuno AI</h2>
-      <p>Saat kamu memakai fitur AI, pertanyaanmu dan riwayat obrolan di sesi itu dikirim ke server Olyuno. Untuk analisis lirik, judul, artis, dan lirik lagunya ikut dikirim. Server meneruskan permintaan itu ke model yang kami jalankan sendiri, atau ke Google Gemini kalau model sendiri tidak tersedia. Kalau Gemini dipakai, Google juga memproses isinya menurut kebijakannya.</p>
-      <p>Server mencatat jumlah permintaan per ID acak yang dibuat saat Olyuno dipasang, hanya untuk membatasi laju pemakaian. ID itu tidak terhubung ke namamu atau akunmu. Isi percakapan tidak kami simpan di basis data. Karena itu, jangan menulis data pribadi yang sensitif di obrolan AI.</p>
+      <p>Saat kamu memakai fitur AI, pertanyaanmu dan riwayat obrolan di sesi itu dikirim ke server Olyuno. Hasil dari alat yang dipanggil AI, seperti hasil pencarian lagu dan lirik yang diambil untuk dijelaskan, ikut dikirim kembali ke model. Untuk analisis lirik, judul, artis, dan lirik lagunya ikut dikirim. Server meneruskan permintaan itu ke model yang kami jalankan sendiri, atau ke Google Gemini kalau model sendiri tidak tersedia atau kalau kamu memilih model Gemini. Kalau Gemini dipakai, Google juga memproses isinya menurut kebijakannya. Terjemahan dan romanisasi lirik lewat Gemini memakai jalur yang sama.</p>
+      <p>Saat aplikasi pertama dijalankan, Olyuno membuat ID acak yang dikirim bersama tiap permintaan AI. ID itu tidak terhubung ke namamu atau akun Olyuno-mu. Untuk membatasi laju pemakaian, server menghitung jumlah permintaan per ID itu dan per alamat IP, lalu menghapus hitungan lama secara berkala setelah sekitar dua hari. Isi percakapan tidak kami simpan di basis data. Karena itu, jangan menulis data pribadi yang sensitif di obrolan AI.</p>
+
+      <h2>Laporan error anonim</h2>
+      <p>Saat aplikasi berhenti sendiri, lagu gagal diputar setelah dicoba ulang, atau halaman gagal dimuat, aplikasi mengirim satu laporan ke server Olyuno. Isinya hanya jenis kejadian, nama error (misalnya nama exception atau kode error pemutar), lokasi di kode aplikasi (nama file dan nomor baris), versi aplikasi, dan waktu diterimanya laporan. Laporan tidak membawa akun, ID perangkat, pesan error, atau judul lagu. Kalau aplikasi berhenti saat berjalan di latar belakang, laporannya disimpan dulu di perangkat dan dikirim saat aplikasi dibuka lagi. Laporan yang sama dikirim paling banyak sekali per menit, dan hanya kalau ada koneksi internet. Laporan lebih dari 30 hari dihapus otomatis.</p>
 
       <h2>Masuk dengan akun YouTube</h2>
-      <p>Masuk bersifat opsional, dan dipakai untuk menghubungkan Olyuno dengan YouTube Music: Suka, playlist, riwayat, dan Mix. Halaman masuknya adalah halaman login Google yang dibuka di dalam aplikasi, jadi Olyuno tidak melihat kata sandimu. Yang disimpan hanya cookie sesi, dienkripsi dengan kunci di Android Keystore, dan hanya dipakai untuk menghubungi YouTube Music.</p>
-      <p>Selama kamu masuk, lagu yang kamu putar dicatat ke riwayat akun YouTube Music-mu. Itu mengikuti pengaturan sinkron otomatis di aplikasi, yang bisa dimatikan. Lagu yang kamu sukai dan playlist yang kamu kirim dari Olyuno juga tersimpan di akun YouTube Music-mu. Saat kamu keluar dari akun di aplikasi, data akun dan cookie sesi dihapus dari perangkat.</p>
+      <p>Masuk bersifat opsional, dan dipakai untuk menghubungkan Olyuno dengan YouTube Music: Suka, playlist, riwayat, dan Mix. Ini terpisah dari akun Olyuno di atas. Halaman masuknya adalah halaman login Google yang dibuka di dalam aplikasi, jadi Olyuno tidak melihat kata sandimu. Yang disimpan di perangkat adalah cookie sesi, dienkripsi dengan kunci di Android Keystore, serta nama, email, dan foto profil akun itu. Cookie hanya dipakai untuk menghubungi YouTube Music.</p>
+      <p>Selama kamu masuk, lagu yang kamu putar dicatat ke riwayat akun YouTube Music-mu. Itu mengikuti pengaturan sinkron otomatis di aplikasi, yang bisa dimatikan. Lagu yang kamu sukai dan playlist yang kamu kirim dari Olyuno juga tersimpan di akun YouTube Music-mu, termasuk playlist yang dibuat Olyuno AI kalau kamu memintanya dimasukkan ke YouTube Music. Saat kamu keluar dari akun di aplikasi, data akun dan cookie sesi dihapus dari perangkat.</p>
 
-      <h2>Pengumuman dan notifikasi</h2>
-      <p>Supaya pengumuman bisa sampai, aplikasi mengirim token Firebase Cloud Messaging perangkatmu dan kode bahasa perangkat (misalnya &ldquo;id&rdquo;) ke server Olyuno. Token itu tidak terhubung ke namamu. Server hanya mengirim sinyal bahwa ada pengumuman baru. Isi pengumuman lalu diambil aplikasi dari server yang sama, dan aplikasi juga memeriksanya secara berkala. Notifikasi bisa dimatikan dari pengaturan Android.</p>
+      <h2>Pengumuman, status layanan, dan notifikasi</h2>
+      <p>Supaya pengumuman bisa sampai, aplikasi mengirim token Firebase Cloud Messaging perangkatmu dan kode bahasa perangkat (misalnya &ldquo;id&rdquo;) ke server Olyuno. Tabelnya hanya berisi token, kode bahasa, dan waktu pembaruan, tanpa akun. Server hanya mengirim sinyal bahwa ada pengumuman baru. Isi pengumuman lalu diambil aplikasi dari server yang sama, dan aplikasi juga memeriksanya sekitar tiap 15 menit. Firebase Cloud Messaging milik Google juga memproses token dan data teknis perangkat menurut kebijakan Google.</p>
+      <p>Selama aplikasi terbuka, aplikasi juga memeriksa mode layanan (Normal, Gangguan, atau Perbaikan) ke server Olyuno. Permintaan ini hanya membaca dan tidak membawa data pribadi. Pengingat streak, progres unduhan, dan notifikasi rilis baru dibuat di perangkat. Semua notifikasi bisa dimatikan dari pengaturan Android.</p>
 
       <h2>Situs olyuno.my.id</h2>
       <p>Situs ini tidak memakai cookie atau alat analitik. Situs di-hosting di Cloudflare, yang bisa mencatat log teknis seperti alamat IP untuk keperluan keamanan dan operasional. Font dimuat dari Google Fonts, jadi Google melihat alamat IP-mu saat halaman dibuka.</p>
+      <p>Tombol Unduh mengambil APK dari rilis GitHub lewat server situs lalu meneruskannya ke kamu. Versi terbaru dan daftar changelog juga diambil dari GitHub lewat server situs dan disimpan sementara sekitar 5 menit. Halaman <a href="/status">Status</a> menampilkan mode layanan, pesan dari admin, dan jumlah kejadian aplikasi berhenti, gagal putar, dan gagal muat per hari selama 7 hari terakhir. Datanya diambil dari server Olyuno lewat server situs dan diperbarui tiap 30 detik selama halaman terbuka. Halaman itu tidak menampilkan nama error, lokasi kode, atau versi.</p>
 
       <h2>Menghapus datamu</h2>
-      <p>Data di perangkat bisa kamu hapus lewat pengaturan Android atau dengan mencopot aplikasi. Data di akun YouTube Music-mu dikelola lewat akun Google-mu sendiri. Token notifikasi yang ada di server Olyuno bisa dihapus kalau kamu memintanya lewat <a href="https://github.com/Alfin-Olyuno/olyuno/issues" target="_blank" rel="noopener">halaman isu GitHub</a>. Pertanyaan soal privasi juga bisa dikirim ke sana.</p>
+      <p>Data di perangkat bisa kamu hapus lewat pengaturan Android atau dengan mencopot aplikasi. Sebagian juga bisa dihapus dari dalam aplikasi, seperti riwayat putar, riwayat obrolan Olyuno AI, dan cache. Data di akun YouTube Music-mu dikelola lewat akun Google-mu sendiri.</p>
+      <p>Belum ada tombol hapus akun di aplikasi. Untuk menghapus akun Olyuno beserta data sinkronnya, atau token notifikasi di server Olyuno, kirim permintaan lewat <a href="https://github.com/Alfin-Olyuno/olyuno/issues" target="_blank" rel="noopener">halaman isu GitHub</a>. Pertanyaan soal privasi juga bisa dikirim ke sana. Laporan error tidak bisa dikaitkan denganmu, jadi tidak bisa dihapus satu per satu, tetapi terhapus otomatis setelah 30 hari.</p>
 
       <h2>Kalau halaman ini berubah</h2>
       <p>Kalau Olyuno mulai mengirim data baru, halaman ini diperbarui dan tanggal di atas ikut berubah.</p>
@@ -100,7 +122,7 @@
       <a class="brand" href="/"><img src="/assets/logo.png" alt="" width="32" height="32"><span>Olyuno</span></a>
       <p>Dibuat oleh PINZZ. Olyuno adalah proyek independen dan tidak berafiliasi dengan YouTube atau Google.</p>
     </div>
-    <nav aria-label="Footer"><a href="/#fitur">Fitur</a><a href="/#pasang">Cara pasang</a><a href="/#faq">FAQ</a><a href="/changelog">Changelog</a><a href="/privacy-policy" aria-current="page">Kebijakan Privasi</a><a href="https://github.com/Alfin-Olyuno/olyuno" target="_blank" rel="noopener">GitHub</a></nav>
+    <nav aria-label="Footer"><a href="/#fitur">Fitur</a><a href="/#pasang">Cara pasang</a><a href="/#faq">FAQ</a><a href="/changelog">Changelog</a><a href="/privacy-policy" aria-current="page">Kebijakan Privasi</a><a href="/status">Status</a><a href="https://github.com/Alfin-Olyuno/olyuno" target="_blank" rel="noopener">GitHub</a></nav>
   </div>
   </footer>
 </body>

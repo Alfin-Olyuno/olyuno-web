@@ -1,5 +1,24 @@
 # CHANGELOG Olyuno
 
+## Situs web olyuno.my.id: Privacy Policy ditulis ulang sesuai Olyuno V1.2.0 r118 (2026-12-08)
+- Ubah: `public/privacy-policy.html` disusun ulang dari kode aplikasi (AndroidManifest, build.gradle.kts, semua host jaringan, `data/*`, `ai/*`, `recognize/*`, `player/*`), file `supabase/*.sql`, serta tabel dan Edge Function `ai-proxy` yang aktif di Supabase. Tanggal jadi 8 Desember 2026; `sitemap.xml` lastmod ikut.
+- Tambah: bagian Akun Olyuno (masuk dengan Google: data akun di Supabase Auth, isi `user_backups`, yang tidak ikut sinkron, RLS, akses pengelola, simpanan akun lama di perangkat, keluar tidak menghapus data server).
+- Tambah: Kenali musik (Shazam, sidik jari di detik 4/8/12, rekaman hanya di memori), dikte suara di Cari dan Tanya Olyuno, Romanisasi dan terjemahan Gemini lewat server, Wikipedia di Olyuno AI, BiniLyrics, kode negara ke YouTube Music, cek rilis baru tiap ~1 jam, foto/poster/video bagikan, pemotong latar (model di aplikasi, cadangan ML Kit), laporan error anonim (30 hari), status layanan, halaman /status, unduhan APK lewat server situs.
+- Ubah: "tidak punya akun sendiri" dan "tidak mengunggah pustaka lagumu" dihapus (tidak benar lagi sejak akun Olyuno). Pembatas laju AI kini ditulis lengkap: hitungan per ID acak dan per alamat IP (tabel `rate_limits`, dibersihkan sekitar 2 hari). Bagian akun YouTube kini menyebut nama, email, dan foto ikut tersimpan di perangkat, bukan hanya cookie.
+- Catatan: Edge Function `video-token` aktif di Supabase tetapi tidak dipakai kode r118 (video dibuat di perangkat), jadi tidak ditulis. Belum ada tombol hapus akun di aplikasi; penghapusan akun diarahkan ke halaman isu GitHub.
+
+## Situs web olyuno.my.id: halaman /status (2026-12-08, r3)
+- Tambah: halaman `/status` (`public/status/index.html`) dan Function `/api/status` (`functions/api/status.js`). Menampilkan mode layanan (Normal / Gangguan / Perbaikan beserta pesannya), status server, dan jumlah Aplikasi berhenti, Gagal putar, Gagal muat 7 hari terakhir. Datanya sama dengan Monitor di admin app (tabel `app_status` dan `app_errors`), tapi tanpa nama error, lokasi kode, versi, dan kunci AI. Diperbarui otomatis tiap 30 detik.
+- Tambah: tautan "Status" di footer, URL masuk `sitemap.xml`, gaya `.st-*` di `styles.css`, fungsi `initStatus()` di `main.js` (tanpa style/script inline, sesuai CSP).
+- Tambah: `functions/_lib/supabase.js` (alamat project Supabase, publik).
+- Langkah manual (wajib): (1) jalankan `supabase/public_status.sql` dari repo Olyuno di Supabase (membuat RPC `public_status`, hanya jumlah per hari); (2) di Cloudflare Pages isi variabel `SUPABASE_ANON_KEY` dengan kunci anon yang sama dengan di aplikasi, lalu deploy ulang. Tanpa keduanya `/status` menampilkan "Status belum bisa dimuat".
+- Catatan: tidak ada data baru yang dikumpulkan (hanya membaca jumlah laporan yang sudah ada), jadi Privacy Policy tidak diubah. Belum diuji di Cloudflare Pages dan belum diuji dengan Supabase asli.
+
+## Situs web olyuno.my.id: Privacy Policy untuk impor playlist (2026-12-06)
+- Tambah: poin "Impor playlist" di bagian "Data yang keluar dari perangkatmu" (`public/privacy-policy.html`): link Spotify/Deezer dibuka lewat open.spotify.com / api.deezer.com, judul dan artis dikirim ke YouTube Music untuk pencocokan, daftar tempelan dan file tidak dikirim ke server Olyuno.
+- Ubah: tanggal "Terakhir diperbarui" jadi 6 Desember 2026; `sitemap.xml` lastmod privacy-policy ikut 2026-12-06.
+- Catatan: belum diuji di Cloudflare Pages; deploy ulang supaya tampil.
+
 ## Situs web olyuno.my.id: versi di hasil Google dan identitas pembuat (2026-12-06)
 - Penyebab Ringkasan AI Google menyebut v1.0.3: teks cadangan versi di `public/index.html` masih v1.0.3, sedangkan versi asli diisi lewat `/api/latest`, dan `robots.txt` memblokir `/api/` sehingga Googlebot tidak pernah melihat versi terbaru.
 - Ubah: teks cadangan versi di beranda jadi v1.1.1 (rilis terbaru saat ini).
