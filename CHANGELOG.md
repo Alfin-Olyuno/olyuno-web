@@ -1,5 +1,10 @@
 # CHANGELOG Olyuno
 
+## Situs web olyuno.my.id: bagian "Kejadian 7 hari terakhir" dihapus dari /status (2026-12-11, r7)
+- Hapus: judul, catatan, dan kartu grafik (Aplikasi berhenti, Gagal putar, Gagal muat) di `public/status/index.html`; kode `renderCards` di `public/main.js`; gaya `.st-h`, `.st-grid`, `.st-card`, `.st-bars`, `.st-days` di `public/styles.css`. Deskripsi meta halaman disesuaikan.
+- Tetap: kartu status utama, Aplikasi/Server/Terakhir dicek, `functions/api/status.js` tidak diubah (masih mengirim `days`, tidak dipakai lagi).
+- Diuji: sintaks `main.js` OK. Belum diuji di browser.
+
 ## Situs web olyuno.my.id: Privacy Policy, poin MusicBrainz dan Wikipedia dihapus (2026-12-08, r6)
 - Hapus: satu poin "MusicBrainz dan Wikipedia" di bagian "Data yang keluar dari perangkatmu" (`public/privacy-policy.html`). Hanya itu yang berubah; tanggal "Terakhir diperbarui" dan `sitemap.xml` tetap 8 Desember 2026.
 - Peringatan: kode aplikasi r122 (`ai/AiTools.kt`) masih memanggil MusicBrainz dan Wikipedia untuk Olyuno AI, jadi kebijakan ini kini tidak menyebutnya. Hapus fiturnya dari aplikasi, atau kembalikan poinnya.

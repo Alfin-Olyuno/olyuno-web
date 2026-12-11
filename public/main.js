@@ -101,7 +101,6 @@
     var hero = document.querySelector('[data-st="hero"]');
     if (!hero) return;
     var q = function (n) { return document.querySelector('[data-st="' + n + '"]'); };
-    var LABEL = { crash: "Aplikasi berhenti", playback: "Gagal putar", load: "Gagal muat" };
     var MODE = {
       normal: ["ok", "Semua layanan normal", "Normal"],
       gangguan: ["down", "Layanan sedang gangguan", "Gangguan"],
@@ -117,36 +116,6 @@
       q("server").textContent = server;
     }
 
-    function renderCards(days) {
-      var grid = q("grid");
-      grid.textContent = "";
-      Object.keys(LABEL).forEach(function (kind) {
-        var vals = days.map(function (d) { return d[kind]; });
-        var max = Math.max.apply(null, vals.concat(1));
-        var card = document.createElement("div");
-        card.className = "st-card";
-        var total = document.createElement("b");
-        total.textContent = vals.reduce(function (a, b) { return a + b; }, 0);
-        var small = document.createElement("small");
-        small.textContent = LABEL[kind];
-        var bars = document.createElement("div");
-        bars.className = "st-bars";
-        var lab = document.createElement("div");
-        lab.className = "st-days";
-        days.forEach(function (d, i) {
-          var bar = document.createElement("i");
-          bar.style.height = Math.max((vals[i] / max) * 100, 5) + "%";
-          bar.title = d.day + ": " + vals[i];
-          bars.appendChild(bar);
-          var l = document.createElement("span");
-          l.textContent = d.day.slice(-2);
-          lab.appendChild(l);
-        });
-        card.appendChild(total); card.appendChild(small); card.appendChild(bars); card.appendChild(lab);
-        grid.appendChild(card);
-      });
-    }
-
     function load() {
       fetch("/api/status", { cache: "no-store" })
         .then(function (r) { return r.ok ? r.json() : null; })
@@ -158,7 +127,6 @@
           var m = MODE[d.mode] || MODE.normal;
           set(m[0], m[1], d.mode === "normal" ? "" : d.message, m[2], "Normal");
           q("time").textContent = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
-          if (d.days && d.days.length) renderCards(d.days);
         })
         .catch(function () {
           set("load", "Status belum bisa dimuat", "Coba lagi beberapa saat lagi.", "–", "Tidak terjangkau");
