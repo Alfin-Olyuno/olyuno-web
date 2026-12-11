@@ -1,8 +1,14 @@
 # CHANGELOG Olyuno
 
+## Situs web olyuno.my.id: /status refresh tiap 5 detik (2026-12-11, r8)
+- Ubah: `public/main.js` memuat ulang status tiap 5 detik (sebelumnya 30). `functions/api/status.js` cache dipendekkan ke 5 detik (sebelumnya 30 dan 15) supaya data benar-benar segar. `status/index.html` memakai `main.js?v=r8`. Halaman lain masih `?v=r7` (tidak masalah, hanya `initStatus` yang berubah).
+- Catatan: ini sekitar 12 permintaan per menit per pengunjung ke Supabase lewat fungsi Cloudflare; pantau kuota gratis kalau pengunjung banyak.
+- Belum diuji di browser.
+
 ## Situs web olyuno.my.id: bagian "Kejadian 7 hari terakhir" dihapus dari /status (2026-12-11, r7)
 - Hapus: judul, catatan, dan kartu grafik (Aplikasi berhenti, Gagal putar, Gagal muat) di `public/status/index.html`; kode `renderCards` di `public/main.js`; gaya `.st-h`, `.st-grid`, `.st-card`, `.st-bars`, `.st-days` di `public/styles.css`. Deskripsi meta halaman disesuaikan.
 - Tetap: kartu status utama, Aplikasi/Server/Terakhir dicek, `functions/api/status.js` tidak diubah (masih mengirim `days`, tidak dipakai lagi).
+- Tambah: `?v=r7` pada `styles.css` dan `main.js` di semua halaman, supaya browser tidak memakai `main.js` lama (yang masih mencari kartu grafik dan membuat /status tampil "Status belum bisa dimuat"). Naikkan nomor ini tiap ubah CSS/JS.
 - Diuji: sintaks `main.js` OK. Belum diuji di browser.
 
 ## Situs web olyuno.my.id: Privacy Policy, poin MusicBrainz dan Wikipedia dihapus (2026-12-08, r6)

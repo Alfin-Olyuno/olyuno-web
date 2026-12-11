@@ -5,7 +5,7 @@ import { json } from "../_lib/github.js";
 import { SUPABASE_URL } from "../_lib/supabase.js";
 
 export async function onRequestGet({ env }) {
-  if (!env || !env.SUPABASE_ANON_KEY) return json({ available: false }, 503, 30);
+  if (!env || !env.SUPABASE_ANON_KEY) return json({ available: false }, 503, 5);
   try {
     const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/public_status`, {
       method: "POST",
@@ -29,9 +29,9 @@ export async function onRequestGet({ env }) {
     return json(
       { available: true, mode, message: String(d.message || "").slice(0, 160), updated: d.updated_at || null, days },
       200,
-      30
+      5
     );
   } catch (_) {
-    return json({ available: false }, 502, 15);
+    return json({ available: false }, 502, 5);
   }
 }

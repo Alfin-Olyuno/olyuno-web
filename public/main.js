@@ -134,7 +134,7 @@
     }
 
     load();
-    setInterval(load, 30000);
+    setInterval(load, 5000);
   }
 
   initLatest();
